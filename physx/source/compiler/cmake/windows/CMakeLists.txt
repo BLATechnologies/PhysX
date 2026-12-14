@@ -43,6 +43,7 @@ ENDIF()
 # Common Flags
 # /Z7 keeps the debug info in each object file instead of a PDB shared by the whole library:
 # a static library ships with it, and a compiler cache such as sccache can cache it.
+# /Zo is the documented name of /d2Zi+ (debug info for optimized code), which sccache cannot parse.
 # PT: changed /Ox to /O2 because "the /Ox compiler option enables only a subset of the speed optimization options enabled by /O2."
 # See https://docs.microsoft.com/en-us/cpp/build/reference/ox-full-optimization?view=vs-2019
 # /MP is how the Visual Studio generator compiles in parallel; Ninja runs its own jobs, and
@@ -51,7 +52,7 @@ IF(CMAKE_GENERATOR MATCHES "Visual Studio")
 	SET(PHYSX_MP_FLAG "/MP")
 ENDIF()
 
-SET(PHYSX_COMMON_FLAGS "/d2Zi+ ${PHYSX_MP_FLAG} /WX /W4 /GF /GS- /Gd ${PHYSX_FP_MODE} /Oy ${PHYSX_WARNING_DISABLES}")
+SET(PHYSX_COMMON_FLAGS "/Zo ${PHYSX_MP_FLAG} /WX /W4 /GF /GS- /Gd ${PHYSX_FP_MODE} /Oy ${PHYSX_WARNING_DISABLES}")
 SET(PHYSX_COMMON_FLAGS_DEBUG "/Od ${WINCRT_DEBUG} /RTCu /Z7")
 SET(PHYSX_COMMON_FLAGS_CHECKED "/O2 ${WINCRT_NDEBUG} /Z7")
 SET(PHYSX_COMMON_FLAGS_PROFILE "/O2 ${WINCRT_NDEBUG} /Z7")
